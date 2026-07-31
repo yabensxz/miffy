@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy National GF's Day</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600&family=Playfair+Display:ital,wght@1,600&family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;600&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    height: 100%;
+    background: #000;
+    overflow: hidden;
+    font-family: 'Poppins', sans-serif;
+  }
+
+  #stage {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    background: radial-gradient(ellipse at center, #0a0000 0%, #000000 75%);
+  }
+
+  .star {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: #ffffff;
+    border-radius: 50%;
+    opacity: 0.6;
+    animation: twinkle 3s infinite ease-in-out;
+  }
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.15; }
+    50% { opacity: 0.9; }
+  }
+
+  #heart-screen {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    transition: opacity 1.2s ease, transform 1.2s ease;
+  }
+
+  #heart-screen.hide {
+    opacity: 0;
+    transform: scale(1.4);
+    pointer-events: none;
+  }
+
+  .heart {
+    position: relative;
+    width: 140px;
+    height: 126px;
+    cursor: pointer;
+    transform: rotate(0deg);
+    animation: pulse 1.4s infinite ease-in-out;
+    filter: drop-shadow(0 0 20px #ff1a3c) drop-shadow(0 0 45px #ff0033) drop-shadow(0 0 80px #ff0033);
+  }
+
+  .heart::before,
+  .heart::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    width: 74px;
+    height: 116px;
+    background: radial-gradient(circle at 30% 30%, #ff6b81, #ff0033 60%, #a1001c);
+    border-radius: 74px 74px 0 0;
+  }
+
+  .heart::before { left: 70px; transform: rotate(-45deg); transform-origin: 0 100%; }
+  .heart::after  { left: 0;    transform: rotate(45deg);  transform-origin: 100% 100%; }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50%      { transform: scale(1.12); }
+  }
+
+  .hint {
+    margin-top: 60px;
+    color: #ff8fa3;
+    font-size: 15px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    opacity: 0.75;
+    animation: fadeblink 2.2s infinite ease-in-out;
+  }
+  @keyframes fadeblink {
+    0%, 100% { opacity: 0.35; }
+    50% { opacity: 0.9; }
+  }
+
+  #flower-screen {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    z-index: 5;
+    transition: opacity 1.5s ease;
+  }
+  #flower-screen.show { opacity: 1; }
+
+  #flower-svg {
+    width: min(95vw, 720px);
+    height: min(95vw, 720px);
+    overflow: visible;
+  }
+
+  .tulip-sway {
+    transform-box: fill-box;
+    transform-origin: bottom center;
+    animation-name: sway;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+  }
+  @keyframes sway {
+    0%, 100% { transform: rotate(-3.5deg); }
+    50%      { transform: rotate(3.5deg); }
+  }
+
+  .tulip-grow {
+    transform-box: fill-box;
+    transform-origin: bottom center;
+    animation-name: grow;
+    animation-timing-function: cubic-bezier(.2,.8,.3,1);
+    animation-fill-mode: forwards;
+  }
+  @keyframes grow {
+    from { transform: scaleY(0); opacity: 0; }
+    60%  { opacity: 1; }
+    to   { transform: scaleY(1); opacity: 1; }
+  }
+
+  .tulip-glow {
+    filter: drop-shadow(0 0 4px currentColor) drop-shadow(0 0 12px currentColor);
+    animation: petalglow 2.6s ease-in-out infinite;
+  }
+  @keyframes petalglow {
+    0%, 100% { opacity: 0.85; }
+    50% { opacity: 1; }
+  }
+
+  .stem-glow {
+    filter: drop-shadow(0 0 3px #2ecc71);
+  }
+
+  #top-content {
+    position: absolute;
+    top: 6%;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 20;
+    width: 88vw;
+    max-width: 640px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 22px;
+  }
+
+  #message {
+    text-align: center;
+    width: 100%;
+  }
+
+  #message span {
+    display: inline-block;
+    font-family: 'Dancing Script', cursive;
+    font-weight: 700;
+    font-size: clamp(24px, 5.2vw, 42px);
+    line-height: 1.3;
+    color: #fff0f3;
+    text-shadow:
+      0 0 8px #ff2d55,
+      0 0 18px #ff2d55,
+      0 0 34px #ff0033,
+      0 0 60px #ff0033;
+    animation: textglow 2.4s ease-in-out infinite;
+  }
+
+  @keyframes textglow {
+    0%, 100% {
+      text-shadow:
+        0 0 8px #ff2d55,
+        0 0 18px #ff2d55,
+        0 0 34px #ff0033,
+        0 0 60px #ff0033;
+    }
+    50% {
+      text-shadow:
+        0 0 14px #ff6b81,
+        0 0 30px #ff2d55,
+        0 0 55px #ff0033,
+        0 0 90px #ff0033;
+    }
+  }
+
+  #love-btn-wrap {
+    opacity: 0;
+    transition: opacity 1s ease;
+    pointer-events: none;
+  }
+  #love-btn-wrap.show {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  #loveBtn {
+    font-family: 'Poppins', sans-serif;
+    font-size: 15px;
+    letter-spacing: 1px;
+    color: #fff0f3;
+    background: rgba(255, 45, 85, 0.12);
+    border: 1.5px solid #ff2d55;
+    border-radius: 40px;
+    padding: 13px 26px;
+    cursor: pointer;
+    box-shadow: 0 0 10px #ff2d55, 0 0 24px rgba(255, 45, 85, 0.6);
+    animation: btnpulse 2s ease-in-out infinite;
+    transition: transform 0.2s ease, background 0.2s ease;
+  }
+  #loveBtn:hover {
+    background: rgba(255, 45, 85, 0.28);
+    transform: scale(1.05);
+  }
+  #loveBtn:active {
+    transform: scale(0.96);
+  }
+  @keyframes btnpulse {
+    0%, 100% { box-shadow: 0 0 10px #ff2d55, 0 0 24px rgba(255, 45, 85, 0.5); }
+    50%      { box-shadow: 0 0 16px #ff6b81, 0 0 40px rgba(255, 45, 85, 0.8); }
+  }
+
+  #letter-screen {
+    position: absolute;
+    inset: 0;
+    z-index: 30;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 1.2s ease;
+    background: radial-gradient(ellipse at center, #0a0000 0%, #000000 80%);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 30px 16px;
+  }
+  #letter-screen.show {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .letter-card {
+    max-width: 620px;
+    width: 100%;
+    max-height: calc(100vh - 60px);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    margin: auto;
+    background: rgba(20, 0, 4, 0.55);
+    border: 1px solid rgba(255, 45, 85, 0.5);
+    border-radius: 18px;
+    padding: 36px 30px;
+    box-shadow: 0 0 20px rgba(255, 45, 85, 0.35), 0 0 60px rgba(255, 45, 85, 0.15);
+  }
+
+  .letter-title {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-weight: 600;
+    font-size: clamp(26px, 5vw, 36px);
+    color: #ffccd5;
+    text-shadow: 0 0 12px #ff2d55, 0 0 30px #ff0033;
+    text-align: center;
+    margin-bottom: 24px;
+  }
+
+  .letter-body {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 500;
+    font-size: clamp(18px, 2.6vw, 21px);
+    line-height: 1.85;
+    color: #ffe4e9;
+    white-space: pre-line;
+  }
+
+  .letter-signature {
+    margin-top: 26px;
+    text-align: right;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-weight: 600;
+    font-size: clamp(19px, 3vw, 23px);
+    color: #ff8fa3;
+    text-shadow: 0 0 10px #ff2d55;
+  }
+</style>
+</head>
+<body>
+
+<div id="stage">
+  <div id="stars"></div>
+
+  <div id="heart-screen">
+    <div class="heart" id="heartBtn"></div>
+    <div class="hint">tap the heart</div>
+  </div>
+
+  <div id="flower-screen">
+    <svg id="flower-svg" viewBox="0 0 400 400">
+      <g id="flower-group"></g>
+    </svg>
+  </div>
+
+  <div id="top-content">
+    <div id="message" style="display:none;">
+      <span>Happy National GF's (soon) Day, My Iffy!</span>
+    </div>
+
+    <div id="love-btn-wrap">
+      <button id="loveBtn">Click Here If You Love Me</button>
+    </div>
+  </div>
+
+  <div id="letter-screen">
+    <div class="letter-card">
+      <div class="letter-title">My Dearest Iffy,</div>
+      <div class="letter-body">I know this is just one random day on the calendar, but I still wanted to write you something because you deserve to be appreciated not just today, but every day.
+
+Thank you for putting up with me, even when I'm annoying, stubborn, or when I send you the most unnecessary and cancellable reels hehe. Thank you for always listening to my rants, celebrating our small wins together, and reminding me that life isn't as scary when you're around.
+
+Thank you for being my favorite person. You're the person I want to tell everything because everything feels better when I get to share it with you.
+
+I know we don't always have perfect days. We argue (kung saan kakain), misunderstand each other sometimes, and life gets busy, especially sa acads. But at the end of it all, I'm still glad it's you. I'd choose the yapper you, the lutang you, the "not naliligo" you, the indecisive you, the silent you, the grumpy you, the no-makeup you, and every other version of you that you think would make me love you less. I'd choose all of them, every single day, for the rest of my life, over not having you at all.
+
+I hope you know how loved you are by the people around you. I hope you keep chasing your dreams, because we'll always be here for you.
+
+Happy Girlfriend's Day, My Miffy.
+
+I love you!</div>
+      <div class="letter-signature">— Snoopy</div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const starsContainer = document.getElementById('stars');
+  for (let i = 0; i < 90; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    s.style.left = Math.random() * 100 + 'vw';
+    s.style.top = Math.random() * 100 + 'vh';
+    s.style.animationDelay = (Math.random() * 3) + 's';
+    starsContainer.appendChild(s);
+  }
+
+  const svgNS = 'http://www.w3.org/2000/svg';
+  const group = document.getElementById('flower-group');
+  const tulipColors = ['#ff2d55', '#ff6b81', '#ff4d6d', '#c9184a', '#ff8fa3'];
+
+  const tulipXPositions = [40, 90, 140, 190, 240, 290, 340];
+
+  tulipXPositions.forEach((x, i) => {
+    const color = tulipColors[i % tulipColors.length];
+    const height = 150 + (i % 3) * 15;
+    const baseY = 380;
+    const growDelay = 0.15 * i;
+    const growDuration = 1.4 + (i % 3) * 0.2;
+    const swayDuration = 3 + (i % 4) * 0.4;
+    const swayDelay = growDelay + growDuration;
+
+    const swayGroup = document.createElementNS(svgNS, 'g');
+    swayGroup.setAttribute('class', 'tulip-sway');
+    swayGroup.style.animationDuration = swayDuration + 's';
+    swayGroup.style.animationDelay = swayDelay + 's';
+
+    const growGroup = document.createElementNS(svgNS, 'g');
+    growGroup.setAttribute('class', 'tulip-grow');
+    growGroup.style.animationDuration = growDuration + 's';
+    growGroup.style.animationDelay = growDelay + 's';
+
+    const stem = document.createElementNS(svgNS, 'path');
+    stem.setAttribute('class', 'stem-glow');
+    stem.setAttribute('d', `M ${x} ${baseY} C ${x - 4} ${baseY - height * 0.5}, ${x + 4} ${baseY - height * 0.7}, ${x} ${baseY - height}`);
+    stem.setAttribute('fill', 'none');
+    stem.setAttribute('stroke', '#2ecc71');
+    stem.setAttribute('stroke-width', '3');
+    stem.setAttribute('stroke-linecap', 'round');
+    growGroup.appendChild(stem);
+
+    const leaf = document.createElementNS(svgNS, 'path');
+    leaf.setAttribute('class', 'stem-glow');
+    leaf.setAttribute('d', `M ${x} ${baseY - height * 0.4} C ${x + 25} ${baseY - height * 0.45}, ${x + 30} ${baseY - height * 0.65}, ${x + 14} ${baseY - height * 0.75}`);
+    leaf.setAttribute('fill', 'none');
+    leaf.setAttribute('stroke', '#27ae60');
+    leaf.setAttribute('stroke-width', '4');
+    leaf.setAttribute('stroke-linecap', 'round');
+    growGroup.appendChild(leaf);
+
+    const topY = baseY - height;
+    const headGroup = document.createElementNS(svgNS, 'g');
+    headGroup.setAttribute('class', 'tulip-glow');
+    headGroup.style.color = color;
+
+    function shade(hex, amt) {
+      const n = parseInt(hex.slice(1), 16);
+      let r = (n >> 16) + amt, g = ((n >> 8) & 0xff) + amt, b = (n & 0xff) + amt;
+      r = Math.max(0, Math.min(255, r));
+      g = Math.max(0, Math.min(255, g));
+      b = Math.max(0, Math.min(255, b));
+      return '#' + (1 << 24 | r << 16 | g << 8 | b).toString(16).slice(1);
+    }
+
+    function cupPath(cx, cy, w, h) {
+      return `M ${cx - w * 0.42} ${cy + h * 0.55}
+        C ${cx - w * 0.62} ${cy + h * 0.15}, ${cx - w * 0.5} ${cy - h * 0.55}, ${cx - w * 0.16} ${cy - h}
+        C ${cx - w * 0.08} ${cy - h * 0.7}, ${cx - w * 0.05} ${cy - h * 0.55}, ${cx} ${cy - h * 0.42}
+        C ${cx + w * 0.05} ${cy - h * 0.55}, ${cx + w * 0.08} ${cy - h * 0.7}, ${cx + w * 0.16} ${cy - h}
+        C ${cx + w * 0.5} ${cy - h * 0.55}, ${cx + w * 0.62} ${cy + h * 0.15}, ${cx + w * 0.42} ${cy + h * 0.55}
+        C ${cx + w * 0.22} ${cy + h * 0.72}, ${cx - w * 0.22} ${cy + h * 0.72}, ${cx - w * 0.42} ${cy + h * 0.55} Z`;
+    }
+
+    const backLeft = document.createElementNS(svgNS, 'path');
+    backLeft.setAttribute('d', cupPath(x - 6, topY - 4, 30, 40));
+    backLeft.setAttribute('fill', shade(color, -35));
+    backLeft.setAttribute('opacity', '0.85');
+    headGroup.appendChild(backLeft);
+
+    const backRight = document.createElementNS(svgNS, 'path');
+    backRight.setAttribute('d', cupPath(x + 6, topY - 4, 30, 40));
+    backRight.setAttribute('fill', shade(color, -20));
+    backRight.setAttribute('opacity', '0.85');
+    headGroup.appendChild(backRight);
+
+    const front = document.createElementNS(svgNS, 'path');
+    front.setAttribute('d', cupPath(x, topY, 34, 44));
+    front.setAttribute('fill', color);
+    front.setAttribute('stroke', shade(color, -40));
+    front.setAttribute('stroke-width', '0.8');
+    headGroup.appendChild(front);
+
+    const highlight = document.createElementNS(svgNS, 'path');
+    highlight.setAttribute('d', `M ${x - 6} ${topY - 30} C ${x - 10} ${topY - 10}, ${x - 8} ${topY + 6}, ${x - 4} ${topY + 16}`);
+    highlight.setAttribute('fill', 'none');
+    highlight.setAttribute('stroke', shade(color, 70));
+    highlight.setAttribute('stroke-width', '3');
+    highlight.setAttribute('stroke-linecap', 'round');
+    highlight.setAttribute('opacity', '0.55');
+    headGroup.appendChild(highlight);
+
+    growGroup.appendChild(headGroup);
+    swayGroup.appendChild(growGroup);
+    group.appendChild(swayGroup);
+  });
+
+  document.getElementById('heartBtn').addEventListener('click', () => {
+    document.getElementById('heart-screen').classList.add('hide');
+
+    setTimeout(() => {
+      document.getElementById('flower-screen').classList.add('show');
+    }, 500);
+
+    setTimeout(() => {
+      document.getElementById('message').style.display = 'block';
+    }, 1800);
+
+    setTimeout(() => {
+      document.getElementById('love-btn-wrap').classList.add('show');
+    }, 2600);
+  });
+
+  document.getElementById('loveBtn').addEventListener('click', () => {
+    document.getElementById('letter-screen').classList.add('show');
+  });
+</script>
+
+</body>
+</html>
